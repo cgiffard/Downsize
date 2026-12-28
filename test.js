@@ -38,6 +38,13 @@ describe("Word-wise truncation", function () {
             .should.equal("<p>this < is a > test < test</p>");
     });
 
+    it("should resume truncation after unmatched quotes in a comment", function () {
+        downsize("<!-- it's broken -->one two three", {words: 2})
+            .should.equal("<!-- it's broken -->one two");
+        downsize('<!-- a " quote -->one two three', {words: 2})
+            .should.equal('<!-- a " quote -->one two');
+    });
+
     it("should ignore comments in markup, and carets in comments", function () {
         downsize("<p>this <!-- is a > test < test --> <strong>test of word downsizing</strong> some stuff</p>", {words: 2})
             .should.equal("<p>this <!-- is a > test < test --> <strong>test</strong></p>");

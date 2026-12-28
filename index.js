@@ -162,7 +162,7 @@ var XRegexp = require('xregexp').XRegExp;
                         // ignore it and let the string finish
                         break;
 
-                    } else if (parseState !== PARSER_UNINITIALISED) {
+                    } else if (parseState === PARSER_TAG_COMMENCED) {
                         parseState = PARSER_TAG_STRING;
                     }
 
@@ -177,7 +177,7 @@ var XRegexp = require('xregexp').XRegExp;
                         // ignore it and let the string finish
                         break;
 
-                    } else if (parseState !== PARSER_UNINITIALISED) {
+                    } else if (parseState === PARSER_TAG_COMMENCED) {
                         parseState = PARSER_TAG_STRING_SINGLE;
                     }
 
